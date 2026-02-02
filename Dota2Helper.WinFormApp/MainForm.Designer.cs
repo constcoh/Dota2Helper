@@ -75,6 +75,10 @@
             lblLinkD2_2 = new Label();
             lblLinkD2_1 = new Label();
             lblLinkD2_0 = new Label();
+            lblGameTime = new Label();
+            label7 = new Label();
+            label11 = new Label();
+            tmrOnSecond = new System.Windows.Forms.Timer(components);
             SuspendLayout();
             // 
             // pnlDisplay
@@ -624,12 +628,53 @@
             lblLinkD2_0.TabIndex = 76;
             lblLinkD2_0.Text = "D2";
             // 
+            // lblGameTime
+            // 
+            lblGameTime.Font = new Font("SimSun", 18F, FontStyle.Bold);
+            lblGameTime.ForeColor = Color.FloralWhite;
+            lblGameTime.Location = new Point(452, 4);
+            lblGameTime.Name = "lblGameTime";
+            lblGameTime.Size = new Size(80, 31);
+            lblGameTime.TabIndex = 88;
+            lblGameTime.Text = "88:88";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+            label7.ForeColor = Color.Gold;
+            label7.Location = new Point(408, 9);
+            label7.Name = "label7";
+            label7.Size = new Size(48, 17);
+            label7.TabIndex = 89;
+            label7.Text = "Time:";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+            label11.ForeColor = Color.Gold;
+            label11.Location = new Point(538, 9);
+            label11.Name = "label11";
+            label11.Size = new Size(224, 17);
+            label11.TabIndex = 90;
+            label11.Text = "start at -30: Alt+1, stop: Alt+2";
+            // 
+            // tmrOnSecond
+            // 
+            tmrOnSecond.Enabled = true;
+            tmrOnSecond.Interval = 1000;
+            tmrOnSecond.Tick += tmrOnSecond_Tick;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(64, 64, 64);
             ClientSize = new Size(1191, 637);
+            Controls.Add(label11);
+            Controls.Add(lblGameTime);
+            Controls.Add(label7);
             Controls.Add(lblLinkD2_9);
             Controls.Add(lblLinkD2_8);
             Controls.Add(lblLinkD2_7);
@@ -679,7 +724,7 @@
             ForeColor = Color.Goldenrod;
             KeyPreview = true;
             Name = "MainForm";
-            Text = "dota2 helper 1.1.0";
+            Text = "dota2 helper 1.2.0";
             FormClosing += MainForm_FormClosing;
             Load += MainForm_Load;
             ResumeLayout(false);
@@ -733,5 +778,9 @@
         private Label lblLinkD2_2;
         private Label lblLinkD2_1;
         private Label lblLinkD2_0;
+        private Label lblGameTime;
+        private Label label7;
+        private Label label11;
+        private System.Windows.Forms.Timer tmrOnSecond;
     }
 }

@@ -105,7 +105,10 @@ namespace Dota2Helper.WinFormApp
                         lblLinkD2_7,
                         lblLinkD2_8,
                         lblLinkD2_9
-                    })
+                    }),
+                new GameTimeEventModelObserver(
+                    RootViewModel.Instance.GameTimeEventModel,
+                    lblGameTime)
             });
 
             RootViewModel.Instance.AddRange(new List<IInputController>
@@ -115,7 +118,16 @@ namespace Dota2Helper.WinFormApp
                     btnRun),
                 new HerosStatisticsController(
                     RootViewModel.Instance.HerosStatisticsModel,
+                    _hook),
+                new KeyboardGameTimeController(
+                    RootViewModel.Instance.GameTimeEventModel,
                     _hook)
+            });
+
+            RootViewModel.Instance.AddRange(new List<ITimerInputController>
+            {
+                new TimerGameTimeController(
+                    RootViewModel.Instance.GameTimeEventModel)
             });
 
             await _hook.RunAsync();
@@ -184,6 +196,11 @@ namespace Dota2Helper.WinFormApp
         private void richTextBoxInputHero9_Leave(object sender, EventArgs e)
         {
             RootViewModel.Instance.HerosStatisticsModel.SetHero(9, richTextBoxInputHero9.Text);
+        }
+
+        private void tmrOnSecond_Tick(object sender, EventArgs e)
+        {
+            RootViewModel.Instance.OnTimer();
         }
     }
 }

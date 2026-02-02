@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+	  <PackageReference Include="NAudio" Version="2.2.1" />
 	  <PackageReference Include="Tesseract" Version="5.2.0" />
   </ItemGroup>
 
@@ -18,6 +19,15 @@
 
   <ItemGroup>
     <None Update="heroes.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sounds\Mana_tower_will_be.wav">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sounds\New_lotus_will_be.wav">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sounds\Wisdom_Rune_will_be.wav">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="source-best\eng.traineddata">

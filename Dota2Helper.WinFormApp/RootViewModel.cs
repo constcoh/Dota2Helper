@@ -17,17 +17,22 @@ namespace Dota2Helper.WinFormApp
 
         private List<IInputController> _inputControllers;
 
+        private List<ITimerInputController> _timerInputControllers;
+
         private RootViewModel()
         {
             _viewModelObservers = new List<IViewModelObserver>();
             _inputControllers = new List<IInputController>();
+            _timerInputControllers = new List<ITimerInputController>();
 
             MapEnlargerModel = new MapEnlargerModel();
             HerosStatisticsModel = new HerosStatisticsModel();
+            GameTimeEventModel = new GameTimeEventModel();
         }
 
         public MapEnlargerModel MapEnlargerModel { get; }
         public HerosStatisticsModel HerosStatisticsModel { get; }
+        public GameTimeEventModel GameTimeEventModel { get; }
 
         public void AddRange(IReadOnlyList<IViewModelObserver> viewModelObservers)
         {
@@ -37,6 +42,16 @@ namespace Dota2Helper.WinFormApp
         public void AddRange(IReadOnlyList<IInputController> inputController)
         {
             _inputControllers.AddRange(inputController);
+        }
+
+        public void AddRange(IReadOnlyList<ITimerInputController> timerInputController)
+        {
+            _timerInputControllers.AddRange(timerInputController);
+        }
+
+        public void OnTimer()
+        {
+            _timerInputControllers.ForEach(x => x.OnTimer());
         }
 
         public void UpdateView()
