@@ -108,7 +108,9 @@ namespace Dota2Helper.WinFormApp
                     }),
                 new GameTimeEventModelObserver(
                     RootViewModel.Instance.GameTimeEventModel,
-                    lblGameTime)
+                    lblGameTime),
+                new PlayerVolumeObserver(
+                    lblVolume)
             });
 
             RootViewModel.Instance.AddRange(new List<IInputController>

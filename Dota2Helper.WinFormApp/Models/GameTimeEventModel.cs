@@ -2,6 +2,7 @@
 {
     public class GameTimeEventModel
     {
+        private const int ManualTimeDeltaInSeconds = 10;
         private List<KeyValuePair<int, GameTimeEvent>> _remainedGameEvents;
 
         private List<GameTimeEvent> _events { get; set; } = new List<GameTimeEvent>();
@@ -43,9 +44,48 @@
             return result;
         }
 
+        public void Pause()
+        {
+            var state = State;
+            switch (state)
+            {
+                case GameCounterState.Running:
+                    State = GameCounterState.Paused; 
+                    break;
+                case GameCounterState.Paused:
+                    State = GameCounterState.Running;
+                    break;
+                default:
+                    break;  
+            }
+
+        }
+
         public void Stop()
         {
             State = GameCounterState.Stopped;
+        }
+
+        public void Plus()
+        {
+            if (CanChangeTimeMaually())
+            {
+                GameTimeInSeconds += ManualTimeDeltaInSeconds;
+            }
+        }
+
+        public void Minus()
+        {
+            if (CanChangeTimeMaually())
+            {
+                GameTimeInSeconds -= ManualTimeDeltaInSeconds;
+            }
+        }
+
+        private bool CanChangeTimeMaually()
+        {
+            return State == GameCounterState.Running
+                || State == GameCounterState.Paused;
         }
 
         private void Flush()
@@ -59,7 +99,8 @@
         {
             None,
             Running,
-            Stopped
+            Stopped,
+            Paused
         }
 
         public enum GameTimeEvent

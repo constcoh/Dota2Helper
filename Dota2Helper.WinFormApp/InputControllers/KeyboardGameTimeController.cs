@@ -1,4 +1,5 @@
 ﻿using Dota2Helper.WinFormApp.Models;
+using Dota2Helper.WinFormApp.Sounds;
 using SharpHook;
 using SharpHook.Native;
 
@@ -37,6 +38,23 @@ namespace Dota2Helper.WinFormApp.InputControllers
                         break;
                     case KeyCode.Vc2:
                         _model.Stop();
+                        break;
+                    case KeyCode.Vc3:
+                        _model.Pause();
+                        break;
+                    case KeyCode.Vc5:
+                        _model.Plus();
+                        break;
+                    case KeyCode.Vc6:
+                        _model.Minus();
+                        break;
+                    case KeyCode.Vc7:
+                        Player.IncVolume();
+                        break;
+                    case KeyCode.Vc8:
+                        Player.DecVolume();
+                        break;
+                    default:
                         break;
                 }
             }

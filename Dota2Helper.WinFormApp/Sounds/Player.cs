@@ -12,6 +12,23 @@ namespace Dota2Helper.WinFormApp.Sounds
 
         private static ConcurrentQueue<string> SoundsToPlay;
 
+        private static float _volume = 1.0f;
+        private static object _lockVolume = new object();
+
+        public static float Volume
+        { 
+            get
+            {
+                var res = _volume;
+                lock (_lockVolume)
+                {
+                    res = _volume;
+                }
+
+                return res;
+            }
+        }
+
         static Player()
         {
             SoundsToPlay = new ConcurrentQueue<string>();
@@ -30,6 +47,22 @@ namespace Dota2Helper.WinFormApp.Sounds
             SoundsToPlay.Enqueue(WisdomRuneWillBeActivatedSoon);
         }
 
+        public static void IncVolume()
+        {
+            lock (_lockVolume)
+            {
+                if (_volume < 1.0f) _volume += 0.1f;
+            }
+        }
+
+        public static void DecVolume()
+        {
+            lock (_lockVolume)
+            {
+                if (_volume > 0.1f) _volume -= 0.1f;
+            }
+        }
+
         private static void PlaySound()
         {
             while(true)
@@ -38,7 +71,7 @@ namespace Dota2Helper.WinFormApp.Sounds
                 {
                     var waveOut = new WaveOut();
                     var audioFile = new AudioFileReader(filePath);
-                    waveOut.Volume = 0.5f;
+                    waveOut.Volume = Volume;
                     waveOut.Init(audioFile);
                     waveOut.Play();
 

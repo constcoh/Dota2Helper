@@ -79,12 +79,13 @@
             label7 = new Label();
             label11 = new Label();
             tmrOnSecond = new System.Windows.Forms.Timer(components);
+            lblVolume = new Label();
             SuspendLayout();
             // 
             // pnlDisplay
             // 
             pnlDisplay.BorderStyle = BorderStyle.FixedSingle;
-            pnlDisplay.Location = new Point(680, 40);
+            pnlDisplay.Location = new Point(680, 73);
             pnlDisplay.Name = "pnlDisplay";
             pnlDisplay.Size = new Size(500, 500);
             pnlDisplay.TabIndex = 0;
@@ -656,9 +657,9 @@
             label11.ForeColor = Color.Gold;
             label11.Location = new Point(538, 9);
             label11.Name = "label11";
-            label11.Size = new Size(224, 17);
+            label11.Size = new Size(335, 51);
             label11.TabIndex = 90;
-            label11.Text = "start at -30: Alt+1, stop: Alt+2";
+            label11.Text = "start at -30: Alt+1, stop: Alt+2, pause: Alt+3, \r\nadd: Alt+5, minus: Alt+6\r\nvol+: Alt+7, vol: Alt+8\r\n";
             // 
             // tmrOnSecond
             // 
@@ -666,12 +667,24 @@
             tmrOnSecond.Interval = 1000;
             tmrOnSecond.Tick += tmrOnSecond_Tick;
             // 
+            // lblVolume
+            // 
+            lblVolume.AutoSize = true;
+            lblVolume.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+            lblVolume.ForeColor = Color.Gold;
+            lblVolume.Location = new Point(428, 45);
+            lblVolume.Name = "lblVolume";
+            lblVolume.Size = new Size(94, 17);
+            lblVolume.TabIndex = 91;
+            lblVolume.Text = "Volume: 1.0";
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(64, 64, 64);
             ClientSize = new Size(1191, 637);
+            Controls.Add(lblVolume);
             Controls.Add(label11);
             Controls.Add(lblGameTime);
             Controls.Add(label7);
@@ -724,7 +737,7 @@
             ForeColor = Color.Goldenrod;
             KeyPreview = true;
             Name = "MainForm";
-            Text = "dota2 helper 1.2.0";
+            Text = "dota2 helper 1.3.0";
             FormClosing += MainForm_FormClosing;
             Load += MainForm_Load;
             ResumeLayout(false);
@@ -782,5 +795,6 @@
         private Label label7;
         private Label label11;
         private System.Windows.Forms.Timer tmrOnSecond;
+        private Label lblVolume;
     }
 }
