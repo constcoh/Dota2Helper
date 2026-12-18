@@ -29,8 +29,8 @@ namespace Dota2Helper.WinFormApp.Models
         public void SetHero(int index, string name)
         {
             if (index < 0) index = 0;
-            if (index > 10) index = 9;
-            Heroes[index] = AllHeroSettings.Find(name);
+            if (index >= 10) index = 9;
+            Heroes[index] = string.IsNullOrWhiteSpace(name) ? null : AllHeroSettings.Find(name);
         }
     }
 }

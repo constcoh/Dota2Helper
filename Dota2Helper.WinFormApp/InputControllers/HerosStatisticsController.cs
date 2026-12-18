@@ -52,11 +52,24 @@ namespace Dota2Helper.WinFormApp.InputControllers
                         bitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
                         var bitmapBytes = stream.ToArray();
 
-                        var heroes = new Dota2ScreenParser().GetGame(bitmapBytes);
+                        var heroes = new HeroIconRecognizer().GetGame(bitmapBytes);
+                        string[] ocrHeroes = null;
 
                         for (int i = 0; i < _herosStatisticsModel.Heroes.Length; ++i)
                         {
-                            _herosStatisticsModel.SetHero(i, heroes[i]);
+                            var heroName = heroes[i];
+
+                            if (string.IsNullOrEmpty(heroName))
+                            {
+                                if (ocrHeroes == null)
+                                {
+                                    ocrHeroes = new Dota2ScreenParser().GetGame(bitmapBytes);
+                                }
+
+                                heroName = ocrHeroes[i];
+                            }
+
+                            _herosStatisticsModel.SetHero(i, heroName);
                         }
                     }
                 }

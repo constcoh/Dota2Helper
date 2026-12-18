@@ -18,6 +18,9 @@ namespace Dota2Helper.Core
             private set; 
         }
 
+        [JsonPropertyName("key")]
+        public string Key { get; set; }
+
         [JsonPropertyName("url_name")]
         public string UrlName { get; set; }
 

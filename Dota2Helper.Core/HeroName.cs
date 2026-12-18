@@ -4,7 +4,7 @@ namespace Dota2Helper.Core
 {
     public class HeroName
     {
-        public const string Alphabet = "ABCDEFGHIJKLMNOPQRTUVWXYZ";
+        public const string Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
         public HeroName(string name)
         {
