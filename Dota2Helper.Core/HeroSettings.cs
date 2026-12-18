@@ -136,7 +136,7 @@ namespace Dota2Helper.Core
 
         public string GetProTrackerUrl()
         {
-            return $"https://dota2protracker.com/hero/{UrlName?.Replace("-", "%20")}";
+            return $"https://dota2protracker.com/hero/{Uri.EscapeDataString(Name ?? string.Empty)}";
         }
 
         public string GetDota2Url()
