@@ -43,12 +43,6 @@ namespace Dota2Helper.WinFormApp
 
             RootViewModel.Instance.AddRange(new List<IViewModelObserver>
             {
-                new MapEnlargerInputSettingsObserver(
-                    RootViewModel.Instance.MapEnlargerModel,
-                    btnRun),
-                new MapEnlagerCopyAreaObserver(
-                    RootViewModel.Instance.MapEnlargerModel,
-                    pnlDisplay),
                 new HerosStatisticsCopyAreaObserver(
                     RootViewModel.Instance.HerosStatisticsModel,
                     this,
@@ -79,6 +73,19 @@ namespace Dota2Helper.WinFormApp
                         lblHeroStat7,
                         lblHeroStat8,
                         lblHeroStat9,
+                    },
+                    new[]
+                    {
+                        lblAbilityStat0,
+                        lblAbilityStat1,
+                        lblAbilityStat2,
+                        lblAbilityStat3,
+                        lblAbilityStat4,
+                        lblAbilityStat5,
+                        lblAbilityStat6,
+                        lblAbilityStat7,
+                        lblAbilityStat8,
+                        lblAbilityStat9,
                     },
                     new[]
                     {
@@ -115,9 +122,6 @@ namespace Dota2Helper.WinFormApp
 
             RootViewModel.Instance.AddRange(new List<IInputController>
             {
-                new MapEnlargerController(
-                    RootViewModel.Instance.MapEnlargerModel,
-                    btnRun),
                 new HerosStatisticsController(
                     RootViewModel.Instance.HerosStatisticsModel,
                     _hook),

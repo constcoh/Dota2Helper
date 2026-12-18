@@ -29,8 +29,6 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            pnlDisplay = new Panel();
-            btnRun = new Button();
             tmrUI = new System.Windows.Forms.Timer(components);
             pnlPlayers = new Panel();
             lblScreenDelayCaption = new Label();
@@ -55,6 +53,16 @@
             lblHeroStat3 = new Label();
             lblHeroStat2 = new Label();
             lblHeroStat1 = new Label();
+            lblAbilityStat0 = new Label();
+            lblAbilityStat1 = new Label();
+            lblAbilityStat2 = new Label();
+            lblAbilityStat3 = new Label();
+            lblAbilityStat4 = new Label();
+            lblAbilityStat5 = new Label();
+            lblAbilityStat6 = new Label();
+            lblAbilityStat7 = new Label();
+            lblAbilityStat8 = new Label();
+            lblAbilityStat9 = new Label();
             lblLinkPT_0 = new Label();
             lblLinkPT_1 = new Label();
             lblLinkPT_2 = new Label();
@@ -81,24 +89,6 @@
             tmrOnSecond = new System.Windows.Forms.Timer(components);
             lblVolume = new Label();
             SuspendLayout();
-            // 
-            // pnlDisplay
-            // 
-            pnlDisplay.BorderStyle = BorderStyle.FixedSingle;
-            pnlDisplay.Location = new Point(680, 73);
-            pnlDisplay.Name = "pnlDisplay";
-            pnlDisplay.Size = new Size(500, 500);
-            pnlDisplay.TabIndex = 0;
-            // 
-            // btnRun
-            // 
-            btnRun.FlatStyle = FlatStyle.Flat;
-            btnRun.Location = new Point(1073, 9);
-            btnRun.Name = "btnRun";
-            btnRun.Size = new Size(107, 23);
-            btnRun.TabIndex = 2;
-            btnRun.Text = "RUN";
-            btnRun.UseVisualStyleBackColor = false;
             // 
             // tmrUI
             // 
@@ -388,6 +378,136 @@
             lblHeroStat1.Size = new Size(119, 16);
             lblHeroStat1.TabIndex = 57;
             lblHeroStat1.Text = "roles: 1,2,3,4,5";
+            // 
+            // lblAbilityStat0
+            // 
+            lblAbilityStat0.AutoSize = false;
+            lblAbilityStat0.BackColor = Color.Transparent;
+            lblAbilityStat0.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat0.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat0.Location = new Point(700, 84);
+            lblAbilityStat0.Name = "lblAbilityStat0";
+            lblAbilityStat0.Size = new Size(480, 48);
+            lblAbilityStat0.TabIndex = 100;
+            lblAbilityStat0.Text = "";
+            lblAbilityStat0.UseMnemonic = false;
+            // 
+            // lblAbilityStat1
+            // 
+            lblAbilityStat1.AutoSize = false;
+            lblAbilityStat1.BackColor = Color.Transparent;
+            lblAbilityStat1.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat1.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat1.Location = new Point(700, 136);
+            lblAbilityStat1.Name = "lblAbilityStat1";
+            lblAbilityStat1.Size = new Size(480, 48);
+            lblAbilityStat1.TabIndex = 101;
+            lblAbilityStat1.Text = "";
+            lblAbilityStat1.UseMnemonic = false;
+            // 
+            // lblAbilityStat2
+            // 
+            lblAbilityStat2.AutoSize = false;
+            lblAbilityStat2.BackColor = Color.Transparent;
+            lblAbilityStat2.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat2.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat2.Location = new Point(700, 185);
+            lblAbilityStat2.Name = "lblAbilityStat2";
+            lblAbilityStat2.Size = new Size(480, 48);
+            lblAbilityStat2.TabIndex = 102;
+            lblAbilityStat2.Text = "";
+            lblAbilityStat2.UseMnemonic = false;
+            // 
+            // lblAbilityStat3
+            // 
+            lblAbilityStat3.AutoSize = false;
+            lblAbilityStat3.BackColor = Color.Transparent;
+            lblAbilityStat3.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat3.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat3.Location = new Point(700, 234);
+            lblAbilityStat3.Name = "lblAbilityStat3";
+            lblAbilityStat3.Size = new Size(480, 48);
+            lblAbilityStat3.TabIndex = 103;
+            lblAbilityStat3.Text = "";
+            lblAbilityStat3.UseMnemonic = false;
+            // 
+            // lblAbilityStat4
+            // 
+            lblAbilityStat4.AutoSize = false;
+            lblAbilityStat4.BackColor = Color.Transparent;
+            lblAbilityStat4.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat4.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat4.Location = new Point(700, 287);
+            lblAbilityStat4.Name = "lblAbilityStat4";
+            lblAbilityStat4.Size = new Size(480, 48);
+            lblAbilityStat4.TabIndex = 104;
+            lblAbilityStat4.Text = "";
+            lblAbilityStat4.UseMnemonic = false;
+            // 
+            // lblAbilityStat5
+            // 
+            lblAbilityStat5.AutoSize = false;
+            lblAbilityStat5.BackColor = Color.Transparent;
+            lblAbilityStat5.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat5.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat5.Location = new Point(700, 354);
+            lblAbilityStat5.Name = "lblAbilityStat5";
+            lblAbilityStat5.Size = new Size(480, 48);
+            lblAbilityStat5.TabIndex = 105;
+            lblAbilityStat5.Text = "";
+            lblAbilityStat5.UseMnemonic = false;
+            // 
+            // lblAbilityStat6
+            // 
+            lblAbilityStat6.AutoSize = false;
+            lblAbilityStat6.BackColor = Color.Transparent;
+            lblAbilityStat6.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat6.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat6.Location = new Point(700, 406);
+            lblAbilityStat6.Name = "lblAbilityStat6";
+            lblAbilityStat6.Size = new Size(480, 48);
+            lblAbilityStat6.TabIndex = 106;
+            lblAbilityStat6.Text = "";
+            lblAbilityStat6.UseMnemonic = false;
+            // 
+            // lblAbilityStat7
+            // 
+            lblAbilityStat7.AutoSize = false;
+            lblAbilityStat7.BackColor = Color.Transparent;
+            lblAbilityStat7.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat7.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat7.Location = new Point(700, 455);
+            lblAbilityStat7.Name = "lblAbilityStat7";
+            lblAbilityStat7.Size = new Size(480, 48);
+            lblAbilityStat7.TabIndex = 107;
+            lblAbilityStat7.Text = "";
+            lblAbilityStat7.UseMnemonic = false;
+            // 
+            // lblAbilityStat8
+            // 
+            lblAbilityStat8.AutoSize = false;
+            lblAbilityStat8.BackColor = Color.Transparent;
+            lblAbilityStat8.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat8.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat8.Location = new Point(700, 504);
+            lblAbilityStat8.Name = "lblAbilityStat8";
+            lblAbilityStat8.Size = new Size(480, 48);
+            lblAbilityStat8.TabIndex = 108;
+            lblAbilityStat8.Text = "";
+            lblAbilityStat8.UseMnemonic = false;
+            // 
+            // lblAbilityStat9
+            // 
+            lblAbilityStat9.AutoSize = false;
+            lblAbilityStat9.BackColor = Color.Transparent;
+            lblAbilityStat9.Font = new Font("Cascadia Mono", 8F);
+            lblAbilityStat9.ForeColor = Color.FromArgb(255, 192, 128);
+            lblAbilityStat9.Location = new Point(700, 557);
+            lblAbilityStat9.Name = "lblAbilityStat9";
+            lblAbilityStat9.Size = new Size(480, 48);
+            lblAbilityStat9.TabIndex = 109;
+            lblAbilityStat9.Text = "";
+            lblAbilityStat9.UseMnemonic = false;
             // 
             // lblLinkPT_0
             // 
@@ -718,6 +838,16 @@
             Controls.Add(lblHeroStat2);
             Controls.Add(lblHeroStat1);
             Controls.Add(lblHeroStat0);
+            Controls.Add(lblAbilityStat9);
+            Controls.Add(lblAbilityStat8);
+            Controls.Add(lblAbilityStat7);
+            Controls.Add(lblAbilityStat6);
+            Controls.Add(lblAbilityStat5);
+            Controls.Add(lblAbilityStat4);
+            Controls.Add(lblAbilityStat3);
+            Controls.Add(lblAbilityStat2);
+            Controls.Add(lblAbilityStat1);
+            Controls.Add(lblAbilityStat0);
             Controls.Add(richTextBoxInputHero9);
             Controls.Add(richTextBoxInputHero8);
             Controls.Add(richTextBoxInputHero7);
@@ -731,8 +861,6 @@
             Controls.Add(lblScreenDelayValue);
             Controls.Add(lblScreenDelayCaption);
             Controls.Add(pnlPlayers);
-            Controls.Add(btnRun);
-            Controls.Add(pnlDisplay);
             Font = new Font("Microsoft Sans Serif", 9F);
             ForeColor = Color.Goldenrod;
             KeyPreview = true;
@@ -745,8 +873,6 @@
         }
 
         #endregion
-        private Panel pnlDisplay;
-        private Button btnRun;
         private System.Windows.Forms.Timer tmrUI;
         private Panel pnlPlayers;
         private Label lblScreenDelayCaption;
@@ -771,6 +897,16 @@
         private Label lblHeroStat3;
         private Label lblHeroStat2;
         private Label lblHeroStat1;
+        private Label lblAbilityStat0;
+        private Label lblAbilityStat1;
+        private Label lblAbilityStat2;
+        private Label lblAbilityStat3;
+        private Label lblAbilityStat4;
+        private Label lblAbilityStat5;
+        private Label lblAbilityStat6;
+        private Label lblAbilityStat7;
+        private Label lblAbilityStat8;
+        private Label lblAbilityStat9;
         private Label lblLinkPT_0;
         private Label lblLinkPT_1;
         private Label lblLinkPT_2;

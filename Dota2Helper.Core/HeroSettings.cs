@@ -22,6 +22,24 @@ namespace Dota2Helper.Core
         public string UrlName { get; set; }
 
 
+        [JsonPropertyName("ability1")]
+        public AbilitySettings Ability1 { get; set; }
+
+        [JsonPropertyName("ability2")]
+        public AbilitySettings Ability2 { get; set; }
+
+        [JsonPropertyName("ability3")]
+        public AbilitySettings Ability3 { get; set; }
+
+        [JsonPropertyName("ability4")]
+        public AbilitySettings Ability4 { get; set; }
+
+        [JsonPropertyName("ability5")]
+        public AbilitySettings Ability5 { get; set; }
+
+        [JsonPropertyName("ultimate")]
+        public AbilitySettings Ultimate { get; set; }
+
         [JsonPropertyName("primary_attr")]
         public PrimaryAttrEnum PrimaryAttr { get; set; }
 
