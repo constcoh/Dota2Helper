@@ -1,4 +1,5 @@
 using Dota2Helper.Core;
+using Dota2Helper.WinFormApp.Controls;
 using Dota2Helper.WinFormApp.Models;
 using Dota2Helper.WinFormApp.ui_images;
 using System.Diagnostics;
@@ -22,6 +23,10 @@ namespace Dota2Helper.WinFormApp.ViewModelObservers
         private readonly Label[] _heroAbilityLabels;
         private readonly Label[] _heroProTrackerLinks;
         private readonly Label[] _heroDota2Links;
+
+        private static readonly Color MagicDamageColor = Color.FromArgb(100, 170, 255);
+        private static readonly Color PhysicalDamageColor = Color.FromArgb(255, 90, 90);
+        private static readonly Color PureDamageColor = Color.White;
 
         public HerosStatisticsCopyAreaObserver(
             HerosStatisticsModel model,
@@ -146,7 +151,7 @@ namespace Dota2Helper.WinFormApp.ViewModelObservers
                     SetText(_heroTextBoxNames[i], "NONE");
                     DrawAttr(PrimaryAttrEnum.Unknown, _heroTextBoxNames[i].Left - 70, _heroTextBoxNames[i].Top);
                     SetText(_heroStatLabels[i], "");
-                    SetText(_heroAbilityLabels[i], "");
+                    SetAbilityText(_heroAbilityLabels[i], null);
                     continue;
                 }
 
@@ -157,14 +162,30 @@ namespace Dota2Helper.WinFormApp.ViewModelObservers
                     _heroStatLabels[i], 
                     $"hl {hero.HealthStatus.Trunc()} ~ {hero.HealthMax.Trunc()} movsp: {hero.MovementSpeed} roles: {string.Join("", hero.GetRoleIndexes())}\n" +
                     $"at {hero.AttackDamageMax.Trunc()}  ~ {hero.AttackDamageLvl30Max.Trunc()}  range: {hero.AttackRange} speed: {hero.AttackSpeed.Trunc()}");
-                SetText(_heroAbilityLabels[i], BuildAbilityText(hero));
+                SetAbilityText(_heroAbilityLabels[i], hero);
             }
+        }
+
+        private static void SetAbilityText(Label label, HeroSettings hero)
+        {
+            if (label is AbilityLabel abilityLabel)
+            {
+                abilityLabel.SetRuns(hero == null ? null : BuildAbilityRuns(hero));
+                return;
+            }
+
+            label.Text = hero == null ? string.Empty : BuildAbilityText(hero);
         }
 
         private static string BuildAbilityText(HeroSettings hero)
         {
+            return string.Concat(BuildAbilityRuns(hero).Select(run => run.Text));
+        }
+
+        private static List<AbilityTextRun> BuildAbilityRuns(HeroSettings hero)
+        {
             var abilities = new[] { hero.Ability1, hero.Ability2, hero.Ability3, hero.Ability4, hero.Ability5, hero.Ultimate };
-            var parts = new List<string>();
+            var cells = new List<List<AbilityTextRun>>();
 
             for (int i = 0; i < abilities.Length; ++i)
             {
@@ -173,21 +194,58 @@ namespace Dota2Helper.WinFormApp.ViewModelObservers
 
                 var key = i == abilities.Length - 1 ? "ULT" : $"  {i + 1}";
                 var hardControl = ability.IsHardControlAbility ? " HC" : "   ";
-                var damageType = ability.DamageType ?? "none"; damageType = FixStringLength(damageType, 4);
-                var prefix = $" [{damageType} {FixStringLength(ability.DamageCount.ToString(), 3)}{hardControl}]";
+                var damageType = ability.DamageType ?? "none";
+                var damageTypeText = FixStringLength(damageType, 4);
+                var damageColor = GetDamageTypeColor(damageType);
                 var abilityName = FixStringLength(ability.Name, 15);
-                var part = $"{key} {prefix} {abilityName}"; 
 
-                parts.Add(part);
+                cells.Add(new List<AbilityTextRun>
+                {
+                    new AbilityTextRun(key, Color.Empty),
+                    new AbilityTextRun(" ", Color.Empty),
+                    new AbilityTextRun(" [", Color.Empty),
+                    new AbilityTextRun(damageTypeText, damageColor),
+                    new AbilityTextRun($" {FixStringLength(ability.DamageCount.ToString(), 3)}{hardControl}] ", Color.Empty),
+                    new AbilityTextRun(abilityName, Color.Empty),
+                });
             }
 
-            var lines = new List<string>();
-            for (int i = 0; i < parts.Count; i += 2)
+            var runs = new List<AbilityTextRun>();
+            for (int i = 0; i < cells.Count; i += 2)
             {
-                lines.Add(string.Join(" | ", parts.Skip(i).Take(2)));
+                if (i > 0)
+                {
+                    runs.Add(new AbilityTextRun("\n", Color.Empty));
+                }
+
+                runs.AddRange(cells[i]);
+
+                if (i + 1 < cells.Count)
+                {
+                    runs.Add(new AbilityTextRun(" | ", Color.Empty));
+                    runs.AddRange(cells[i + 1]);
+                }
             }
 
-            return string.Join("\n", lines);
+            return runs;
+        }
+
+        private static Color GetDamageTypeColor(string damageType)
+        {
+            switch ((damageType ?? string.Empty).Trim().ToLowerInvariant())
+            {
+                case "magic":
+                case "magical":
+                case "magi":
+                    return MagicDamageColor;
+                case "physical":
+                case "phys":
+                    return PhysicalDamageColor;
+                case "pure":
+                    return PureDamageColor;
+                default:
+                    return Color.Empty;
+            }
         }
 
         private static string FixStringLength(string arg, int destLength)

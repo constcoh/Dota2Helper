@@ -1,4 +1,5 @@
 using Dota2Helper.WinFormApp.InputControllers;
+using Dota2Helper.WinFormApp.Sounds;
 using Dota2Helper.WinFormApp.ViewModelObservers;
 using SharpHook;
 using System.Diagnostics;
@@ -152,6 +153,7 @@ namespace Dota2Helper.WinFormApp
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             _hook.Dispose();
+            Player.Shutdown();
         }
 
         private void richTextBoxInputHero0_Leave(object sender, EventArgs e)
