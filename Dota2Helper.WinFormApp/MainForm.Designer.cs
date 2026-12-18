@@ -865,7 +865,7 @@
             ForeColor = Color.Goldenrod;
             KeyPreview = true;
             Name = "MainForm";
-            Text = "dota2 helper 1.3.0";
+            Text = "dota2 helper 2.0.0";
             FormClosing += MainForm_FormClosing;
             Load += MainForm_Load;
             ResumeLayout(false);
